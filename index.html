@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عيد أضحى مبارك 🐑</title>
+    <style>
+        /* استيراد خطوط جوجل المحدثة والمستقرة للغة العربية */
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #FAFAFA 0%, #FFF0F5 100%);
+            --primary-pink: #E6A1B6; /* وردي بودر دافئ */
+            --dark-pink: #B56576;
+            --text-color: #5D5456; /* رمادي دافئ كلاسيكي */
+            --white: #FFFFFF;
+        }
+
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%; 
+            background: var(--bg-gradient); overflow: hidden; 
+            font-family: 'Tajawal', sans-serif; color: var(--text-color);
+            direction: rtl; text-align: right;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* تنسيق الواجهة الرئيسية */
+        .main-container {
+            display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            height: 100%; padding: 40px 20px; box-sizing: border-box; text-align: center;
+            transition: filter 0.4s ease;
+        }
+
+        .blur { filter: blur(10px); pointer-events: none; }
+
+        /* الأنيميشن اللطيف للخروف في الواجهة */
+        .hero-section { margin-top: 20px; text-align: center; width: 100%; }
+        .hero-title { font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--dark-pink); margin-bottom: 10px; text-align: center; direction: rtl; }
+        .hero-subtitle { font-size: 1.05rem; color: var(--text-color); opacity: 0.8; text-align: center; direction: rtl; }
+        
+        .floating-sheep {
+            width: 150px; margin: 25px auto 0 auto; display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* منطقة الظرف والرسالة */
+        .envelope-wrapper { cursor: pointer; margin-top: 20px; transition: transform 0.3s; text-align: center; }
+        .envelope-wrapper:hover { transform: scale(1.05); }
+        .envelope-box {
+            background: var(--white); padding: 15px 30px; border-radius: 50px;
+            box-shadow: 0 8px 20px rgba(230, 161, 182, 0.2);
+            border: 2px solid var(--primary-pink); display: inline-flex; align-items: center; gap: 10px;
+            direction: rtl;
+        }
+        .envelope-text { font-weight: bold; color: var(--dark-pink); font-size: 0.95rem; font-family: 'Tajawal', sans-serif; }
+
+        /* زر الميم السفلي */
+        .meme-trigger-btn {
+            background: var(--dark-pink); color: var(--white); border: none;
+            padding: 14px 35px; border-radius: 30px; font-size: 1.1rem; font-weight: bold;
+            cursor: pointer; box-shadow: 0 10px 20px rgba(181, 101, 118, 0.3);
+            transition: transform 0.2s, background 0.2s; margin-bottom: 20px;
+            font-family: 'Tajawal', sans-serif; direction: rtl;
+        }
+        .meme-trigger-btn:active { transform: scale(0.95); }
+
+        /* طبقة الرسالة (Overlay) */
+        .overlay-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: none; background: rgba(93, 84, 86, 0.4); backdrop-filter: blur(5px);
+            z-index: 100; justify-content: center; align-items: center;
+        }
+
+        .postcard {
+            width: 85%; max-width: 400px; height: 60vh; background: var(--white);
+            border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            padding: 25px; box-sizing: border-box; position: relative;
+            display: flex; flex-direction: column; justify-content: space-between;
+            border: 8px solid #FFF8FA; background-image: url('postcard_bg.png'); background-size: cover;
+            direction: rtl; text-align: right;
+        }
+
+        .postcard-header { display: flex; justify-content: space-between; align-items: flex-start; direction: rtl; }
+        .postcard-title { font-family: 'Amiri', serif; font-size: 1.6rem; color: var(--dark-pink); font-weight: bold; text-align: right; }
+        .stamp-placeholder { width: 55px; height: 65px; border: 2px dashed var(--primary-pink); border-radius: 4px; }
+
+        .postcard-body {
+            font-family: 'Amiri', serif; font-size: 1.25rem; line-height: 1.8;
+            color: var(--text-color); text-align: justify; overflow-y: auto; margin: 20px 0; padding-left: 5px;
+            direction: rtl;
+        }
+        .postcard-footer { text-align: left; font-weight: bold; color: var(--dark-pink); font-family: 'Amiri', serif; font-size: 1.3rem; }
+
+        .close-btn {
+            background: var(--primary-pink); color: var(--white); border: none; padding: 8px 20px;
+            border-radius: 20px; cursor: pointer; font-weight: bold; align-self: center; margin-top: 10px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        /* واجهة ذبح الذبيحة الميم */
+        .slaughter-section {
+            position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            text-align: center;
+        }
+
+        .slaughter-title { font-size: 1.3rem; font-weight: bold; color: var(--dark-pink); margin-top: 20px; text-align: center; width: 100%; direction: rtl; }
+
+        /* تركيب الخروف (رأس وجسد منفصلين) */
+        .sheep-assembly {
+            position: relative; width: 220px; height: 220px; margin: 40px auto;
+        }
+        .sheep-part-body {
+            position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 180px; z-index: 1; transition: all 0.5s ease;
+        }
+        .sheep-part-head {
+            position: absolute; top: 15px; left: 45px;
+            width: 90px; z-index: 2; transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* تفاعل حركة الذبح */
+        .sheep-assembly.is-slaughtered .sheep-part-head {
+            transform: translate(-55px, 45px) rotate(-75deg);
+        }
+
+        /* السكينة التفاعلية */
+        .knife-btn {
+            width: 65px; cursor: pointer; transition: transform 0.2s; margin-top: 10px;
+            animation: pulse 1.5s infinite; display: block;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ظهور صورة ميم النجاح */
+        .success-meme {
+            display: none; width: 140px; margin-top: 15px; border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); animation: popIn 0.4s ease forwards;
+        }
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <div id="mainUI" class="main-container">
+        <div class="hero-section">
+            <div class="hero-title">أعـايـدكِ وأنـتِ عـيـدي ✨</div>
+            <div class="hero-subtitle">كل عام وأنتِ بمليون خير وصحة وسلامة</div>
+            <img src="sheep_head.png" class="floating-sheep" alt="خروف العيد">
+        </div>
+
+        <div class="envelope-wrapper" onclick="showLayer('letterUI')">
+            <div class="envelope-box">
+                <span class="envelope-text">وصلتكِ رسالة خاصة 💌</span>
+            </div>
+        </div>
+
+        <button class="meme-trigger-btn" onclick="openSlaughterPage()">هيا ندبح الدبيحه 🔪</button>
+    </div>
+
+    <div id="letterUI" class="overlay-layer">
+        <div class="postcard">
+            <div class="postcard-header">
+                <div class="postcard-title">إلى غلو..</div>
+                <div class="stamp-placeholder"></div>
+            </div>
+            <div class="postcard-body">
+                السلام عليكم ورحمة الله وبركاته<br><br>
+                كل عام وأنتِ بخير وكل عام وأنتِ عيدي وجنتي. أضحى مبارك يمر علينا سوا، عسى ربي يخليكِ لي ولا يحرمني من وجودك ولطافتك بكل الأيام الجاية. <br><br>
+                مياو للذكرى 🐾.
+            </div>
+            <div class="postcard-footer">من بدر</div>
+            <button class="close-btn" onclick="hideLayer('letterUI')">عودة</button>
+        </div>
+    </div>
+
+    <div id="slaughterUI" class="overlay-layer">
+        <div class="postcard slaughter-section" style="height: 75vh; max-width: 430px;">
+            <div class="slaughter-title">اضغط على السكينة لـ "ندبح الدبيحه" 😏</div>
+            
+            <div class="sheep-assembly" id="sheepAssembly">
+                <img src="sheep_head.png" class="sheep-part-head" id="sheepHead">
+                <img src="sheep_body.png" class="sheep-part-body">
+            </div>
+
+            <img src="meme_success.png" id="successMeme" class="success-meme">
+
+            <img src="knife.png" id="knifeInstrument" class="knife-btn" onclick="executeSlaughter()" alt="سكينة">
+
+            <button class="close-btn" onclick="closeSlaughterPage()" style="margin-top: 15px;">عودة للرئيسية</button>
+        </div>
+    </div>
+
+    <audio id="sheepAudio" src="sheep_sound.mp3" preload="auto"></audio>
+
+    <script>
+        // حفظت إعدادات الخط والنصوص لضمان سلامتها مستقبلاً
+        function showLayer(id) {
+            document.getElementById(id).style.display = 'flex';
+            document.getElementById('mainUI').classList.add('blur');
+        }
+
+        function hideLayer(id) {
+            document.getElementById(id).style.display = 'none';
+            document.getElementById('mainUI').classList.remove('blur');
+        }
+
+        function openSlaughterPage() {
+            showLayer('slaughterUI');
+            document.getElementById('sheepAssembly').classList.remove('is-slaughtered');
+            document.getElementById('successMeme').style.display = 'none';
+            document.getElementById('knifeInstrument').style.display = 'block';
+        }
+
+        function closeSlaughterPage() {
+            hideLayer('slaughterUI');
+        }
+
+        function executeSlaughter() {
+            const sheepSound = document.getElementById('sheepAudio');
+            const assembly = document.getElementById('sheepAssembly');
+            const meme = document.getElementById('successMeme');
+            const knife = document.getElementById('knifeInstrument');
+
+            sheepSound.currentTime = 0;
+            sheepSound.play().catch(e => console.log("تحتاج تفاعل لتشغيل الصوت"));
+
+            assembly.classList.add('is-slaughtered');
+
+            setTimeout(() => {
+                knife.style.display = 'none';
+                meme.style.display = 'block';
+            }, 400); 
+        }
+    </script>
+</body>
+</html>
